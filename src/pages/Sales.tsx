@@ -1,11 +1,11 @@
-import React, { useEffect, useState } from 'react';
+import { HistoryIcon, LogOutIcon, ShoppingCartIcon } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Product, Sale } from '../types';
-import { storage } from '../utils/storage';
+import { EditSaleModal } from '../components/EditSaleModal';
 import { ProductCard } from '../components/ProductCard';
 import { SaleItem } from '../components/SaleItem';
-import { EditSaleModal } from '../components/EditSaleModal';
-import { LogOutIcon, HistoryIcon, ShoppingCartIcon } from 'lucide-react';
+import { Product, Sale } from '../types';
+import { storage } from '../utils/storage';
 export function Sales() {
   const navigate = useNavigate();
   const [currentUser, setCurrentUser] = useState(storage.getCurrentUser());
@@ -38,7 +38,7 @@ export function Sales() {
       price: product.price,
       employeeId: currentUser.employeeId!,
       employeeName: currentUser.name,
-      timestamp: Date.now(),
+      timestamp: Date.now().toString(),
       quantity: 1
     };
     storage.addSale(sale);

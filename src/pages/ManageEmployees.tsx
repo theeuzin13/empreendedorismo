@@ -29,7 +29,9 @@ export function ManageEmployees() {
     } else {
       const newEmployee: Employee = {
         id: Date.now().toString(),
-        ...formData
+        username: formData.name,
+        password: formData.password,
+        color: formData.color
       };
       storage.addEmployee(newEmployee);
     }
@@ -45,7 +47,7 @@ export function ManageEmployees() {
   const handleEdit = (employee: Employee) => {
     setEditingEmployee(employee);
     setFormData({
-      name: employee.name,
+      name: employee.username,
       password: employee.password || '',
       color: employee.color
     });
@@ -91,7 +93,7 @@ export function ManageEmployees() {
           }}>
                   <div>
                     <h3 className="font-semibold text-gray-800">
-                      {employee.name}
+                      {employee.username}
                     </h3>
                     <p className="text-sm text-gray-600">
                       Senha: {employee.password}

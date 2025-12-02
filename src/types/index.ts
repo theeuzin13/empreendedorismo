@@ -22,8 +22,8 @@ export interface Sale {
   productId: string;
   productName: string;
   price: number;
+  quantity: number;
   employeeId: string;
   employeeName: string;
-  timestamp: number;
-  quantity: number;
+  timestamp: string;
 }
