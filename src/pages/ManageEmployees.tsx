@@ -3,9 +3,10 @@ import { useNavigate } from 'react-router-dom';
 import { Employee } from '../types';
 import { storage } from '../utils/storage';
 import { ArrowLeftIcon, PlusIcon, EditIcon, TrashIcon } from 'lucide-react';
+import { deleteEmployee, fetchEmployees, registerEmployee, updateEmployee } from '../services/employee.service';
 export function ManageEmployees() {
   const navigate = useNavigate();
-  const [employees, setEmployees] = useState<Employee[]>([]);
+  const [employees, setEmployees] = useState<any>([]);
   const [isAdding, setIsAdding] = useState(false);
   const [editingEmployee, setEditingEmployee] = useState<Employee | null>(null);
   const [formData, setFormData] = useState({
@@ -14,7 +15,11 @@ export function ManageEmployees() {
     color: '#3b82f6'
   });
   useEffect(() => {
-    loadEmployees();
+    const fetchAndSetEmployees = async () => {
+      const fetchedEmployees = await fetchEmployees();
+      setEmployees(fetchedEmployees);
+    };
+    fetchAndSetEmployees();
   }, []);
   const loadEmployees = () => {
     setEmployees(storage.getEmployees());
@@ -26,6 +31,7 @@ export function ManageEmployees() {
         ...editingEmployee,
         ...formData
       });
+      updateEmployee(editingEmployee.id, {username: formData.name, password: formData.password, color: formData.color});
     } else {
       const newEmployee: Employee = {
         id: Date.now().toString(),
@@ -33,15 +39,16 @@ export function ManageEmployees() {
         password: formData.password,
         color: formData.color
       };
+      registerEmployee(formData.name, newEmployee.password, formData.color);
       storage.addEmployee(newEmployee);
     }
-    resetForm();
-    loadEmployees();
+    window.location.reload();
   };
   const handleDelete = (id: string) => {
     if (window.confirm('Tem certeza que deseja excluir este funcionário?')) {
       storage.deleteEmployee(id);
       loadEmployees();
+      deleteEmployee(id);
     }
   };
   const handleEdit = (employee: Employee) => {

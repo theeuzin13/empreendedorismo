@@ -22,6 +22,7 @@ export function Login() {
     async function load() {
       try {
         const data = await fetchEmployees();
+        console.log("Funcionários carregados:", data);
         setEmployees(data);
       } catch (err) {
         console.error("Erro ao carregar funcionários", err);
