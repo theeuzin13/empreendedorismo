@@ -1,6 +1,6 @@
 export interface Employee {
   id: string;
-  name: string;
+  username: string;
   color: string;
   password?: string;
 }
